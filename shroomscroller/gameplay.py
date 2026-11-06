@@ -40,7 +40,7 @@ def play(whatever, file):
         elif "J" in file[P[0]-1][P[1]] and (int(file[P[0]-1-r][P[1]])==int(file[P[0]-r][P[1]])+1 or int(file[P[0]-1-r][P[1]])==int(file[P[0]-r][P[1]])-1 or int(file[P[0]-1-r][P[1]]) == int(file[P[0]-r][P[1]])):
             return "talo"
         elif "L" in file[P[0]-1][P[1]] and (int(file[P[0]-1-r][P[1]])==int(file[P[0]-r][P[1]])+1 or int(file[P[0]-1-r][P[1]])==int(file[P[0]-r][P[1]])-1 or int(file[P[0]-1-r][P[1]]) == int(file[P[0]-r][P[1]])):
-            return "finished"
+            return "talo"
         else:
             return "retry"
     elif whatever == "A":
@@ -144,6 +144,28 @@ def play(whatever, file):
             return "retry"
     elif whatever == "!":
         return "restart"
+    elif whatever == "Q":
+        return "quit"
+    elif whatever == "X":
+        if V[1] == "M":
+            file = villain_moves(file, "M")
+            if file == "talo":
+                return file
+            else:
+                file = villain_moves(file, "M")
+                return file
+        elif V[1] == "J":
+            file = villain_moves(file, "J")
+            if file == "talo":
+                return file
+            else:
+                file = villain_moves(file, "J")
+                return file
+        elif V[1] == "L":
+            file = villain_moves(file, "L")
+            return file
+        else:
+            return file
     else:
         return "maybe"
 

@@ -5,14 +5,7 @@ def welcome():
 		yield ch
 
 
-g = welcome()
 
-while True:
-    command = input("Press ENTER to continue")
-    try:
-        print(next(g))
-    except StopIteration:
-        break
 
 
     

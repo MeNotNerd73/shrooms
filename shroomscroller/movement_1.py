@@ -2,20 +2,22 @@ from .gameplay import play
 
 def game(moves, file):
 	x = tuple(moves)
+	if len(x) == 0:
+		return "retry"
 	if len(x) == 1:
 		return movement(x[0], file)
 	else:
 		folder = [movement(x[0],file)]
 		if "finished" in folder:
 			return "finished"
-		elif "retry" in folder:
-			return "retry"
+		elif "restart" in folder:
+			return "restart"
 		else:
 			folder = folder + [*game(x[1:], file)]
 			if "f" in folder:
 				return "finished"
 			elif "r" in folder:
-				return "retry"
+				return "restart"
 			else:
 				return folder[-1]
 		
@@ -31,8 +33,13 @@ def movement(x, file):
 	elif x[0] == 'D' or x[0] == 'd':
 		return play("D", file)
 	elif x[0] == '!':
-		print("Player gave up. Restarting the game")
+		#print("Player gave up. Restarting the game")
 		return play("!", file)
+	elif x[0] == 'Q' or x[0] == 'q':
+		#print("Player gave up. Restarting the game")
+		return play("Q", file)
+	elif x[0] == 'X' or x[0] == 'x':
+		return play("X", file)	
 	else:
 		print("\033[33mOops! "+f"{x[0]}"+" isn't a valid move. Please check the controls and try again.\033[0m")
 		return play("O", file)
