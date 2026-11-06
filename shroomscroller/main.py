@@ -10,21 +10,21 @@ from .welcome_spiel import welcome
 
 from pathlib import Path
 
-file_path = Path(__file__).parent.parent / "levels" / "test_map.txt"
+file_path = Path(__file__).parent.parent / "levels" / "level1.txt"
 with open(file_path, "r") as file:
     data1 = file.read().splitlines()
     data1 = tuple(data1[i].split() for i in range(int(len(data1))))
 
 from pathlib import Path
 
-file_path = Path(__file__).parent.parent / "levels" / "level1_forest.txt"
+file_path = Path(__file__).parent.parent / "levels" / "level2.txt"
 with open(file_path, "r") as file:
     data2 = file.read().splitlines()
     data2 = tuple(data2[i].split() for i in range(int(len(data2))))
 
 from pathlib import Path
 
-file_path = Path(__file__).parent.parent / "levels" / "level1_forest.txt"
+file_path = Path(__file__).parent.parent / "levels" / "level3.txt"
 with open(file_path, "r") as file:
     data3 = file.read().splitlines()
     data3 = tuple(data3[i].split() for i in range(int(len(data3))))
@@ -62,11 +62,14 @@ def main():
 
 
 def sub_main(seq):
+    mdata = tuple(seq)
     ndata = list(seq)
     move = input("\033[32mIt's your turn: \033[0m")
     result = game(move, ndata)
     if result == "finished":
         return "\033[32mNicely done!\033[0m"
+    elif result == "talo":
+        return("\033[31mYOU LOSE!\033[0m")
     #elif result == "retry":
         #return sub_main(seq)
     else:
