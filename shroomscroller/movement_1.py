@@ -18,6 +18,8 @@ def game(moves, file):
 				return "finished"
 			elif "r" in folder:
 				return "restart"
+			elif "o" in folder:
+				return "talo"
 			else:
 				return folder[-1]
 		

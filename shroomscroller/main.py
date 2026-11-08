@@ -58,13 +58,13 @@ def main():
     laro(file_1)
     print("\033[32mNicely done!\033[0m")
 
-    print("\033[32mYou've completed level 1. You now move on to level 2\033[0m")
+    print("\033[32mYou've completed level 1. You now move on to level 2.\033[0m")
 
     print("\033[32mLevel \033[0m"+f"\033[32m{a[1]}\033[0m"+"\033[32m: \033[0m"+f"\033[32m{b[1]}\033[0m")
     laro(file_2)
     print("\033[32mNicely done!\033[0m")
 
-    print("\033[32mYou've completed level 2. You now move on to level 3\033[0m")
+    print("\033[32mYou've completed level 2. You now move on to level 3.\033[0m")
 
     print("\033[32mLevel \033[0m"+f"\033[32m{a[2]}\033[0m"+"\033[32m: \033[0m"+f"\033[32m{b[2]}\033[0m")
     laro(file_3)
@@ -82,9 +82,12 @@ def laro(seq):
             break
         elif result == "talo":
             print("\033[31mYOU LOSE!\033[0m")
+            print("\033[31mOh? Wrong move. You have died. You should have been more careful with your surroundings.\nHint: Try to analyze the opponent's movements.\033[0m")
             print("\033[33mRestarting the current level.\033[0m")
         elif result == "restart":
             print("\033[33mRestarting the current level.\033[0m")
+        elif result == "quit":
+            print("\033[33mFarewell, see you next time!\033[0m")
         else:
             print("\033[31mExiting the game.\033[0m")
             break
