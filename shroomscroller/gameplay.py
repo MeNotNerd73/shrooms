@@ -42,7 +42,7 @@ def play(whatever, file):
         elif "L" in file[P[0]-1][P[1]] and (int(file[P[0]-1-r][P[1]])==int(file[P[0]-r][P[1]])+1 or int(file[P[0]-1-r][P[1]])==int(file[P[0]-r][P[1]])-1 or int(file[P[0]-1-r][P[1]]) == int(file[P[0]-r][P[1]])):
             return "talo"
         else:
-            return "retry"
+            return "ulit"
     elif whatever == "A":
         if "." in file[P[0]][max(P[1]-1,0)] and (int(file[P[0]-r][max(P[1]-1,0)])==int(file[P[0]-r][max(P[1],0)])+1 or int(file[P[0]-r][max(P[1]-1,0)])==int(file[P[0]-r][max(P[1],0)])-1 or int(file[P[0]-r][max(P[1]-1,0)]) == int(file[P[0]-r][max(P[1],0)])):
             file[P[0]][P[1]-1] = "+"
@@ -75,7 +75,7 @@ def play(whatever, file):
         elif "L" in file[P[0]][max(P[1]-1,0)] and (int(file[P[0]-r][max(P[1]-1,0)])==int(file[P[0]-r][max(P[1],0)])+1 or int(file[P[0]-r][max(P[1]-1,0)])==int(file[P[0]-r][max(P[1],0)])-1 or int(file[P[0]-r][max(P[1]-1,0)]) == int(file[P[0]-r][max(P[1],0)])):
             return "talo"
         else:
-            return "retry"
+            return "ulit"
     elif whatever == "S":
         if "." in file[min(P[0]+1,2*r)][P[1]] and (int(file[min(P[0]+1,2*r)-r][P[1]])==int(file[min(P[0],2*r)-r][P[1]])+1 or int(file[min(P[0]+1,2*r)-r][P[1]])==int(file[min(P[0],2*r)-r][P[1]])-1 or int(file[min(P[0]+1-r,2*r)][P[1]])==int(file[min(P[0]-r,2*r)][P[1]])):
             file[P[0]+1][P[1]] = "+"
@@ -108,7 +108,7 @@ def play(whatever, file):
         elif "L" in file[min(P[0]+1,2*r)][P[1]] and (int(file[min(P[0]+1,2*r)-r][P[1]])==int(file[min(P[0],2*r)-r][P[1]])+1 or int(file[min(P[0]+1,2*r)-r][P[1]])==int(file[min(P[0],2*r)-r][P[1]])-1 or int(file[min(P[0]+1-r,2*r)][P[1]])==int(file[min(P[0]-r,2*r)][P[1]])):
             return "talo"
         else:
-            return "retry"
+            return "ulit"
     elif whatever == "D":
         if "." in file[P[0]][min(P[1]+1,c-1)] and (int(file[P[0]-r][min(P[1]+1,c-1)])==int(file[P[0]-r][min(P[1],c-1)])+1 or int(file[P[0]-r][min(P[1]+1,c-1)])==int(file[P[0]-r][min(P[1],c-1)])-1 or int(file[P[0]-r][min(P[1]+1,c-1)]) == int(file[P[0]-r][min(P[1],c-1)])):
             file[P[0]][P[1]+1] = "+"
@@ -141,7 +141,7 @@ def play(whatever, file):
         elif "L" in file[P[0]][min(P[1]+1,c-1)] and (int(file[P[0]-r][min(P[1]+1,c-1)])==int(file[P[0]-r][min(P[1],c-1)])+1 or int(file[P[0]-r][min(P[1]+1,c-1)])==int(file[P[0]-r][min(P[1],c-1)])-1 or int(file[P[0]-r][min(P[1]+1,c-1)]) == int(file[P[0]-r][min(P[1],c-1)])):
             return "talo"
         else:
-            return "retry"
+            return "ulit"
     elif whatever == "!":
         return "restart"
     elif whatever == "Q":

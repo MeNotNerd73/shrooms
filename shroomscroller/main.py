@@ -5,6 +5,10 @@ from .loc_finder import loc_finder_g, loc_finder_v, loc_finder_p
 from .gameplay import play
 from .welcome_spiel import welcome
 from copy import deepcopy
+import os
+import subprocess
+import time
+
 #G location finder
 #villain location finder
 #player location finder
@@ -37,6 +41,7 @@ with open(file_path, "r") as file:
 #print("You may enter several moves on one line, such as WWDW")
 #print(gridmaker(data))
 #move = input("It's your turn: ") 
+x = 0
 def main():
     g = welcome()
 
@@ -46,37 +51,54 @@ def main():
             print(next(g))
         except StopIteration:
             break
-    a = ["1/3","2/3","3/3"]
-    b = ["Luigi", "Jem", "Mario"]
+    clear_screen()
+
     file_1 = data1
     file_2 = data2
     file_3 = data3
+
     P = loc_finder_p(file_1)
     r = int(file_1[0][0])
 
-    print("\033[32mLevel \033[0m"+f"\033[32m{a[0]}\033[0m"+"\033[32m: \033[0m"+f"\033[32m{b[0]}\033[0m")
-    laro(file_1)
-    print("\033[32mNicely done!\033[0m")
+    y = x
+    laro(file_1, 0)
+    if x>y:
+        return "\033[31mExiting the game.\033[0m"
 
-    print("\033[32mYou've completed level 1. You now move on to level 2.\033[0m")
 
-    print("\033[32mLevel \033[0m"+f"\033[32m{a[1]}\033[0m"+"\033[32m: \033[0m"+f"\033[32m{b[1]}\033[0m")
-    laro(file_2)
-    print("\033[32mNicely done!\033[0m")
 
-    print("\033[32mYou've completed level 2. You now move on to level 3.\033[0m")
+    print("\033[32mYou've completed level 1. You now move on to level 2\033[0m")
+    input("Press ENTER to continue")
+    clear_screen()
 
-    print("\033[32mLevel \033[0m"+f"\033[32m{a[2]}\033[0m"+"\033[32m: \033[0m"+f"\033[32m{b[2]}\033[0m")
-    laro(file_3)
-    print("\033[32mNicely done!\033[0m")
+    y = x
+    laro(file_2, 1)
+    if x>y:
+        return "\033[31mExiting the game.\033[0m"
+    
+
+
+    print("\033[32mYou've completed level 2. You now move on to level 3\033[0m")
+    input("Press ENTER to continue")
+    clear_screen()
+
+
+    y = x
+    laro(file_3, 2)
+    if x>y:
+        return "\033[31mExiting the game.\033[0m"
+    
 
     return "\033[32mCongrats! You've reached all the goals and completed the game!\033[0m"
 
-def laro(seq):
+def laro(seq, n):
+    a = ["1/3","2/3","3/3"]
+    b = ["Luigi", "Jem", "Mario"]
     orig = deepcopy(seq)
     while True:
+        print("\033[32mLevel \033[0m"+f"\033[32m{a[n]}\033[0m"+"\033[32m: \033[0m"+f"\033[32m{b[n]}\033[0m")
         print(gridmaker(deepcopy(orig)))
-        result = sub_main(deepcopy(orig))
+        result = sub_main(deepcopy(orig), n)
         if result == "finished":
             print("\033[32mNicely done!\033[0m")
             break
@@ -84,32 +106,49 @@ def laro(seq):
             print("\033[31mYOU LOSE!\033[0m")
             print("\033[31mOh? Wrong move. You have died. You should have been more careful with your surroundings.\nHint: Try to analyze the opponent's movements.\033[0m")
             print("\033[33mRestarting the current level.\033[0m")
+            input("Press ENTER to continue")
+            clear_screen()
         elif result == "restart":
             print("\033[33mRestarting the current level.\033[0m")
-        elif result == "quit":
-            print("\033[33mFarewell, see you next time!\033[0m")
+
+            input("Press ENTER to continue")
+            clear_screen()
+
         else:
-            print("\033[31mExiting the game.\033[0m")
+            global x
+            x = x+1
             break
 
-def sub_main(seq):
-        ndata = list(seq)
-        while True:
-            move = input("\033[32mIt's your turn: \033[0m")
-            result = game(move, ndata)
-            if result == "finished":
-                return "finished"
-            elif result == "talo":
-                return "talo"
-            elif result == "restart":
-                return "restart"
-            elif result == "quit":
-                return "quit"
-            elif result == "retry":
-                continue
-            else:
-                print(gridmaker(ndata))
-                return sub_main(ndata)
+def sub_main(seq, n):
+    a = ["1/3","2/3","3/3"]
+    b = ["Luigi", "Jem", "Mario"]
+    hint = ("\033[33mMoving isn't always the best move. Sometimes, observing is.\033[0m", "\033[33mA man can't outrun a cheetah \u2014 good thing he has the most powerful weapon there is, his mind.\033[0m", "\033[33mEvery trial we face is a ghost from the past, returning in a different guise.\033[0m")
+    ndata = list(seq)
+    while True:
+        move = input("\033[32mIt's your turn: \033[0m")
+        result = game(move, ndata)
+        if result == "finished":
+            return "finished"
+        elif result == "talo":
+            return "talo"
+        elif result == "restart":
+            return "restart"
+        elif result == "quit":
+            return "quit"
+        elif result == "ulit":
+            continue
+        else:
+            if result == "again":
+                input("Press ENTER to continue")
+            elif result == "hint":
+                print(hint[n])
+                input("Press ENTER to continue")
+            clear_screen()
+            print("\033[32mLevel \033[0m"+f"\033[32m{a[n]}\033[0m"+"\033[32m: \033[0m"+f"\033[32m{b[n]}\033[0m")
+            print(gridmaker(ndata))
+            return sub_main(ndata, n)
+def clear_screen():
+    subprocess.run(["cmd", "/c", "cls"] if os.name == "nt" else ["clear"], check=False)
 #g1 = "not yet"
     #while g1 != "finished":
        # if g1 == "restart":

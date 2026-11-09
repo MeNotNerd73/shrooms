@@ -1,9 +1,10 @@
 from .gameplay import play
+import time
 
 def game(moves, file):
 	x = tuple(moves)
 	if len(x) == 0:
-		return "retry"
+		return "ulit"
 	if len(x) == 1:
 		return movement(x[0], file)
 	else:
@@ -12,14 +13,28 @@ def game(moves, file):
 			return "finished"
 		elif "restart" in folder:
 			return "restart"
+		elif "talo" in folder:
+			return "talo"
+		elif "quit" in folder:
+			return "quit"
+		elif "again" in folder:
+			return "again"
+		elif "hint" in folder:
+			return "hint"
 		else:
 			folder = folder + [*game(x[1:], file)]
 			if "f" in folder:
 				return "finished"
 			elif "r" in folder:
 				return "restart"
+			elif "q" in folder:
+				return "quit"
 			elif "o" in folder:
 				return "talo"
+			elif "g" in folder:
+				return "again"
+			elif "h" in folder and "t" in folder:
+				return "hint"
 			else:
 				return folder[-1]
 		
@@ -42,9 +57,11 @@ def movement(x, file):
 		return play("Q", file)
 	elif x[0] == 'X' or x[0] == 'x':
 		return play("X", file)	
+	elif x[0] == 'H' or x[0] == 'h':
+		return "hint"
 	else:
 		print("\033[33mOops! "+f"{x[0]}"+" isn't a valid move. Please check the controls and try again.\033[0m")
-		return play("O", file)
+		return "again"
 
 
 
