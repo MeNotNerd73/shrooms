@@ -1,7 +1,7 @@
 from .gameplay import play
 import time
 
-def game(moves, file):
+def game(moves, file):		#responsible for handling the moves
 	x = tuple(moves)
 	if len(x) == 0:
 		return "ulit"
@@ -22,7 +22,7 @@ def game(moves, file):
 		elif "hint" in folder:
 			return "hint"
 		else:
-			folder = folder + [*game(x[1:], file)]
+			folder = folder + [*game(x[1:], file)] #only some letters are used to confirm/check whats the output, solution we found for the side effects of splat
 			if "f" in folder:
 				return "finished"
 			elif "r" in folder:
@@ -50,10 +50,8 @@ def movement(x, file):
 	elif x[0] == 'D' or x[0] == 'd':
 		return play("D", file)
 	elif x[0] == '!':
-		#print("Player gave up. Restarting the game")
 		return play("!", file)
 	elif x[0] == 'Q' or x[0] == 'q':
-		#print("Player gave up. Restarting the game")
 		return play("Q", file)
 	elif x[0] == 'X' or x[0] == 'x':
 		return play("X", file)	
@@ -65,24 +63,26 @@ def movement(x, file):
 
 
 
+
+
+
+
 #move = input("It's your turn: ")
 #print(game(move))
 #"Player gave up.Restating the game."
-#			print("Player gave up.Restarting the game.")
-			#return game(input("It's your turn: "))
-		#elif movement(x[0]) == 1:
-			#print("You pressed "+f"{x[0]}"+" which is not legal.")
-			#return game(input("It's your turn: "))
-		#else:
-
-		#nfile = movement(x[0], file)
-
-		#if movement(x[0], file) == 0:
-			#print("Player gave up.Restarting the game.")
-			#return game(input("It's your turn: "))
-		#elif movement(x[0], file) == 1:
-			#print("You pressed "+f"{x[0]}"+" which is not legal.")
-			#return game(input("It's your turn: "))
-		#else:
-			#return movement(x[0], file)
-			#game(x[1:], nfile)
+#print("Player gave up.Restarting the game.")
+#return game(input("It's your turn: "))
+#elif movement(x[0]) == 1:
+#print("You pressed "+f"{x[0]}"+" which is not legal.")
+#return game(input("It's your turn: "))
+#else:
+#nfile = movement(x[0], file)
+#if movement(x[0], file) == 0:
+#print("Player gave up.Restarting the game.")
+#return game(input("It's your turn: "))
+#elif movement(x[0], file) == 1:
+#print("You pressed "+f"{x[0]}"+" which is not legal.")
+#return game(input("It's your turn: "))
+#else:
+#return movement(x[0], file)
+#game(x[1:], nfile)

@@ -43,19 +43,21 @@ def loc_finder_v(file):
 	r = int(file[0][0]) #rows
 	c = int(file[0][1]) #columns
 	coord = (r+1,0)
-	if any("M" in file[i] for i in range(r+1,2*r+1)):
+	if any("M" in file[i] for i in range(r+1,2*r+1)) or any("^M" in file[i] for i in range(r+1,2*r+1)):
 		return loc_finder_v_M(file, coord)
-	elif any("J" in file[i] for i in range(r+1,2*r+1)):
+	if any("J" in file[i] for i in range(r+1,2*r+1)) or any("^J" in file[i] for i in range(r+1,2*r+1)):
 		return loc_finder_v_J(file, coord)
-	elif any("L" in file[i] for i in range(r+1,2*r+1)):
+	if any("L" in file[i] for i in range(r+1,2*r+1)) or any("^L" in file[i] for i in range(r+1,2*r+1)):
 		return loc_finder_v_L(file, coord)
 	else:
 		return "There is no villain in this map."
 
 def loc_finder_v_M(file, x): #defined another function since i need to have an accumulator while keeping the main function to nly one input
-	if "M" in file[x[0]]:
+	if "M" in file[x[0]] or "^M" in file[x[0]]:
 		if "M" == file[x[0]][0+x[1]]:
 			return x, "M"
+		elif "^M" == file[x[0]][0+x[1]]:
+			return x, "^M"
 		else:
 	 		x = (x[0],x[1]+1)
 	 		return loc_finder_v_M(file, x)
@@ -64,9 +66,11 @@ def loc_finder_v_M(file, x): #defined another function since i need to have an a
 		return loc_finder_v_M(file,x)
 
 def loc_finder_v_J(file, x): #defined another function since i need to have an accumulator while keeping the main function to nly one input
-	if "J" in file[x[0]]:
+	if "J" in file[x[0]] or "^J" in file[x[0]]:
 		if "J" == file[x[0]][0+x[1]]:
 			return x, "J"
+		elif "^J" == file[x[0]][0+x[1]]:
+			return x, "^J"
 		else:
 	 		x = (x[0],x[1]+1)
 	 		return loc_finder_v_J(file, x)
@@ -75,9 +79,11 @@ def loc_finder_v_J(file, x): #defined another function since i need to have an a
 		return loc_finder_v_J(file,x)
 
 def loc_finder_v_L(file, x): #defined another function since i need to have an accumulator while keeping the main function to nly one input
-	if "L" in file[x[0]]:
+	if "L" in file[x[0]] or "^L" in file[x[0]]:
 		if "L" == file[x[0]][0+x[1]]:
 			return x, "L"
+		elif "^L" == file[x[0]][0+x[1]]:
+			return x, "^L"
 		else:
 	 		x = (x[0],x[1]+1)
 	 		return loc_finder_v_L(file, x)
