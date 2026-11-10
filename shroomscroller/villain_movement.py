@@ -44,6 +44,10 @@ def mario_moves(file):  		#same idea as gameplay file but this is much cleaner s
 						file[x1][y1] = "^M"
 						file[x][y] = "."
 						return file
+					elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+						file[x1][y1] = "GM"
+						file[x][y] = "."
+						return file
 					else:
 						return file
 				else:
@@ -56,6 +60,10 @@ def mario_moves(file):  		#same idea as gameplay file but this is much cleaner s
 						return "talo"
 					elif file[x1][y1] == "^" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
 						file[x1][y1] = "^M"
+						file[x][y] = "."
+						return file
+					elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+						file[x1][y1] = "GM"
 						file[x][y] = "."
 						return file
 					else:
@@ -74,6 +82,10 @@ def mario_moves(file):  		#same idea as gameplay file but this is much cleaner s
 				file[x1][y1] = "^M"
 				file[x][y] = "."
 				return file
+			elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+				file[x1][y1] = "GM"
+				file[x][y] = "."
+				return file
 			elif x1 != x2:
 				y1 = y1+1
 				if x1 < x2:
@@ -88,6 +100,10 @@ def mario_moves(file):  		#same idea as gameplay file but this is much cleaner s
 						file[x1][y1] = "^M"
 						file[x][y] = "."
 						return file
+					elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+						file[x1][y1] = "GM"
+						file[x][y] = "."
+						return file
 					else:
 						return file
 				else:
@@ -100,6 +116,10 @@ def mario_moves(file):  		#same idea as gameplay file but this is much cleaner s
 						return "talo"
 					elif file[x1][y1] == "^" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
 						file[x1][y1] = "^M"
+						file[x][y] = "."
+						return file
+					elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+						file[x1][y1] = "GM"
 						file[x][y] = "."
 						return file
 					else:
@@ -119,6 +139,10 @@ def mario_moves(file):  		#same idea as gameplay file but this is much cleaner s
 				file[x1][y1] = "^M"
 				file[x][y] = "."
 				return file
+			elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+				file[x1][y1] = "GM"
+				file[x][y] = "."
+				return file
 			else:
 				return file
 		else:
@@ -131,6 +155,10 @@ def mario_moves(file):  		#same idea as gameplay file but this is much cleaner s
 				return "talo"
 			elif file[x1][y1] == "^" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
 				file[x1][y1] = "^M"
+				file[x][y] = "."
+				return file
+			elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+				file[x1][y1] = "GM"
 				file[x][y] = "."
 				return file
 			else:
@@ -153,6 +181,10 @@ def jem_moves(file):
 				file[x1][y1] = "^J"
 				file[x][y] = "."
 				return file
+			elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+				file[x1][y1] = "GJ"
+				file[x][y] = "."
+				return file
 			elif y1 != y2:
 				x1 = x1-1
 				if y1 < y2:
@@ -167,6 +199,10 @@ def jem_moves(file):
 						file[x1][y1] = "^J"
 						file[x][y] = "."
 						return file
+					elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+						file[x1][y1] = "GJ"
+						file[x][y] = "."
+						return file
 					else:
 						return file
 				else:
@@ -179,6 +215,10 @@ def jem_moves(file):
 						return "talo"
 					elif file[x1][y1] == "^" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
 						file[x1][y1] = "^J"
+						file[x][y] = "."
+						return file
+					elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+						file[x1][y1] = "GJ"
 						file[x][y] = "."
 						return file
 					else:
@@ -197,6 +237,10 @@ def jem_moves(file):
 				file[x1][y1] = "^J"
 				file[x][y] = "."
 				return file
+			elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+				file[x1][y1] = "GJ"
+				file[x][y] = "."
+				return file
 			elif y1 != y2:
 				x1 = x1+1
 				if y1 < y2:
@@ -211,6 +255,10 @@ def jem_moves(file):
 						file[x1][y1] = "^J"
 						file[x][y] = "."
 						return file
+					elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+						file[x1][y1] = "GJ"
+						file[x][y] = "."
+						return file
 					else:
 						return file
 				else:
@@ -223,6 +271,10 @@ def jem_moves(file):
 						return "talo"
 					elif file[x1][y1] == "^" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
 						file[x1][y1] = "^J"
+						file[x][y] = "."
+						return file
+					elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+						file[x1][y1] = "GJ"
 						file[x][y] = "."
 						return file
 					else:
@@ -242,6 +294,10 @@ def jem_moves(file):
 				file[x1][y1] = "^J"
 				file[x][y] = "."
 				return file
+			elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+				file[x1][y1] = "GJ"
+				file[x][y] = "."
+				return file
 			else:
 				return file
 		else:
@@ -254,6 +310,10 @@ def jem_moves(file):
 				return "talo"
 			elif file[x1][y1] == "^" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
 				file[x1][y1] = "^J"
+				file[x][y] = "."
+				return file
+			elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+				file[x1][y1] = "GJ"
 				file[x][y] = "."
 				return file
 			else:
@@ -277,6 +337,10 @@ def luigi_moves(file):
 				file[x1][y1] = "^L"
 				file[x][y] = "."
 				return file
+			elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+				file[x1][y1] = "GL"
+				file[x][y] = "."
+				return file
 			elif x1 != x2:
 				y1 = y1-1
 				if x1 < x2:
@@ -291,6 +355,10 @@ def luigi_moves(file):
 						file[x1][y1] = "^L"
 						file[x][y] = "."
 						return file
+					elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+						file[x1][y1] = "GL"
+						file[x][y] = "."
+						return file
 					else:
 						return file
 				else:
@@ -303,6 +371,10 @@ def luigi_moves(file):
 						return "talo"
 					elif file[x1][y1] == "^" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
 						file[x1][y1] = "^L"
+						file[x][y] = "."
+						return file
+					elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+						file[x1][y1] = "GL"
 						file[x][y] = "."
 						return file
 					else:
@@ -321,6 +393,10 @@ def luigi_moves(file):
 				file[x1][y1] = "^L"
 				file[x][y] = "."
 				return file
+			elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+				file[x1][y1] = "GL"
+				file[x][y] = "."
+				return file
 			elif x1 != x2:
 				y1 = y1+1
 				if x1 < x2:
@@ -335,6 +411,10 @@ def luigi_moves(file):
 						file[x1][y1] = "^L"
 						file[x][y] = "."
 						return file
+					elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+						file[x1][y1] = "GL"
+						file[x][y] = "."
+						return file
 					else:
 						return file
 				else:
@@ -347,6 +427,10 @@ def luigi_moves(file):
 						return "talo"
 					elif file[x1][y1] == "^" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
 						file[x1][y1] = "^L"
+						file[x][y] = "."
+						return file
+					elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+						file[x1][y1] = "GL"
 						file[x][y] = "."
 						return file
 					else:
@@ -366,6 +450,10 @@ def luigi_moves(file):
 				file[x1][y1] = "^L"
 				file[x][y] = "."
 				return file
+			elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+				file[x1][y1] = "GL"
+				file[x][y] = "."
+				return file
 			else:
 				return file
 		else:
@@ -378,6 +466,10 @@ def luigi_moves(file):
 				return "talo"
 			elif file[x1][y1] == "^" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
 				file[x1][y1] = "^L"
+				file[x][y] = "."
+				return file
+			elif file[x1][y1] == "G" and int(file[x1-r][y1])-1 <= int(file[x-r][y]) <= int(file[x1-r][y1])+1:
+				file[x1][y1] = "GL"
 				file[x][y] = "."
 				return file
 			else:

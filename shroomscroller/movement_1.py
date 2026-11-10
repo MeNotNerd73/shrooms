@@ -22,8 +22,8 @@ def game(moves, file):		#responsible for handling the moves
 		elif "hint" in folder:
 			return "hint"
 		else:
-			folder = folder + [*game(x[1:], file)] #only some letters are used to confirm/check whats the output, solution we found for the side effects of splat
-			if "f" in folder:
+			folder = folder + [*game(x[1:], file)] #only some letters are used to confirm/check whats the output, solution we found for the side effects of splat. 
+			if "f" in folder:						#We needed to make sure that the letters used are exclusive to that output to avoid bugs (look at hint).
 				return "finished"
 			elif "r" in folder:
 				return "restart"
