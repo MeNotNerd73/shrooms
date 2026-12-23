@@ -60,8 +60,7 @@ def sub_main(game_file, level, enemy, terrain):
     status = "ongoing"
     orig = deepcopy(game_file)
     grid = gridmaker(orig)
-
-    while status == "ongoing":
+    while status == "ongoing":  
 
         # === [ PLAYER'S VIEW ] ===
         clear_screen()
@@ -90,15 +89,47 @@ def sub_main(game_file, level, enemy, terrain):
             continue
         elif input_val == "wait":
             print(wait())
+            x += 1
             input("Press ENTER to continue")
             status, grid,n = gameplay(grid, terrain, enemy[0])
         elif input_val == "restart":
             print(restart())
+            input("Press ENTER to continue")
+            x = 0
             return sub_main(orig, level, enemy, terrain)
         else:
             print(error(move))
             input("Press ENTER to continue")
             continue
+    if status == "win":
+        None
+    elif status == "lose":
+        print("\033[31mYOU LOSE!\033[0m")
+        while True:
+            sigma = input(f"Want to continue? Y/N: ")
+            if sigma.upper() == "Y":
+                input("Press ENTER to continue")
+                return sub_main(orig, level, enemy, terrain)
+            elif sigma.upper() == "N":
+                theta += 1
+                return(quit())
+            else:
+                print("Invalid input. Please answer by Y/N")
+                continue
+    else:
+        while True:
+            sigma = input(f"Want to continue? Y/N: ")
+            if sigma.upper() == "Y":
+                input("Press ENTER to continue")
+                x = 0
+                return sub_main(orig, level, enemy, terrain)
+            elif sigma.upper() == "N":
+                theta += 1
+                return(quit())
+            else:
+                print("Invalid input. Please answer by Y/N")
+                continue
+
 
 # === 3 === EVERY SINGLE LEVEL...I PRAY THAT MY CODE IS WORKING RIGHT...
     

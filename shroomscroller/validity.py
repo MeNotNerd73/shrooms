@@ -18,11 +18,13 @@ def input_validity(moves):
 # checks move validity
 
 def validity(player, newc_player, new_grid):
+    r = int(new_grid[0][0])
+    c = int(new_grid[0][1])
     (p_row, p_col) = player
     (n_row, n_col) = newc_player
 
-    if ((int(new_grid[1 + p_row][p_col]) == int(new_grid[1 + n_row][n_col])) or
-        (abs(int(new_grid[1 + p_row][p_col]) - int(new_grid[1 + n_row][n_col])) == 1) ):
+    if 0<=n_row<r and 0<=n_col<c and\
+    abs(int(new_grid[1 + p_row][p_col]) - int(new_grid[1 + n_row][n_col])) <= 1:
         return True
     else:
         return False

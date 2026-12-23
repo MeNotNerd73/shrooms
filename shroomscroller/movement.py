@@ -27,7 +27,7 @@ def player_movement(new_grid, move, enemy, traps, obstacles, goal):
 
     if validity(player, newc_player, new_grid) == True: # checks height difference
         if newc_player in obstacles:
-            return "ongoing", new_grid # no move
+            return "mali", new_grid # no move
         elif newc_player in traps:
             return "lose", gridmover(new_grid, newc_player, player)
         elif newc_player == enemy_coord:
@@ -37,7 +37,7 @@ def player_movement(new_grid, move, enemy, traps, obstacles, goal):
         else:
             return "ongoing", gridmover(new_grid, newc_player, player)
     else:
-        return "ongoing", new_grid # no move
+        return "mali", new_grid # no move
     
 def move_made(move, player):
     if move.upper() == "A":
@@ -61,22 +61,37 @@ def enemy_movement(new_grid, enemy, traps, obstacles): # calculates new enemy po
                           "M" : [horizontal_calculator, vertical_calculator]}
 
     if enemy_coord in traps:
-        return new_grid # nothing happens
+        return "ongoing",new_grid # nothing happens
     else:
-        if enemy == "L":
+        if enemy == "J":
+            newc_enemy = enemy_coord
             for m in movement_functions[enemy]:
                 try:
                     newc_enemy = m(enemy_coord, player, new_grid, obstacles)
                     break
                 except NoValidMove:
                     continue
-            return gridmover(new_grid, enemy_coord, newc_enemy)
-        else:
+            if newc_enemy == player:
+                return "lose", new_grid
             for m in movement_functions[enemy]:
                 try:
-                    newc_enemy = m(enemy_coord, player, new_grid, obstacles)
                     newc_enemy = m(newc_enemy, player, new_grid, obstacles)
                     break
                 except NoValidMove:
                     continue
-            return gridmover(new_grid, enemy_coord, newc_enemy)
+            if newc_enemy == player:
+                return "lose", new_grid
+            
+            return "ongoing", gridmover(new_grid, enemy_coord, newc_enemy)
+        else:
+            newc_enemy = enemy_coord
+            for m in movement_functions[enemy]:
+                try:
+                    newc_enemy = m(enemy_coord, player, new_grid, obstacles)
+                    break
+                except NoValidMove:
+                    continue
+            if newc_enemy == player:
+                return "lose", new_grid
+            else:
+                return "ongoing", gridmover(new_grid, enemy_coord, newc_enemy)
