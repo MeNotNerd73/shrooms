@@ -7,7 +7,6 @@ def gridprinter(game_data):
     # base building blocks in table
     row_a = "+-----"
     col_a = "|" 
-    print(game_data[0])
     a = row_a * int(game_data[0][1]) + "+" # whole bar
 
     # number of ...

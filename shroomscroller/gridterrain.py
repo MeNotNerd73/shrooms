@@ -20,3 +20,17 @@ def gridterrain(game_data) -> list:
                 goal = (y, x)
 
     return [traps, obstacle, goal]
+
+def villain_who(game_data):
+    file = gridmaker(game_data)
+    r = int(file[0][0]) #rows
+    c = int(file[0][1]) #columns
+    coord = (r+1,0)
+    if any("M" in file[i] for i in range(r+1,2*r+1)) or any("^M" in file[i] for i in range(r+1,2*r+1)):
+        return "M"
+    elif any("J" in file[i] for i in range(r+1,2*r+1)) or any("^J" in file[i] for i in range(r+1,2*r+1)):
+        return "J"
+    elif any("L" in file[i] for i in range(r+1,2*r+1)) or any("^L" in file[i] for i in range(r+1,2*r+1)):
+        return "L"
+    else:
+        return "None"
