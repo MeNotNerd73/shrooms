@@ -14,6 +14,7 @@ def input_validity(moves):
             return "wait"
         elif m.upper() == "!":
             return "restart"
+    
 
 # checks move validity
 

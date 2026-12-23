@@ -28,8 +28,5 @@ def gameplay(grid, terrain, enemy, moves=" "): # returns FINAL status after all 
             elif status == "win":
                 return status, new_grid, x
             else:
-                print("\033[33mINVALID move\033[0m")
-                input("Press ENTER to continue")
-
                 return "ongoing", new_grid, x
         return status, new_grid, x

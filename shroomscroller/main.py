@@ -1,5 +1,6 @@
 from .opening import opening
 from .gridmaker import gridmaker
+from .boardprinter import boardprinter
 from .gridprinter import gridprinter
 from copy import deepcopy
 from .status import (win, lose, quit, error, wait, restart)
@@ -37,6 +38,13 @@ while True:
         print(next(open))
     except StopIteration:
         break
+clear_screen()
+if boardprinter() == None:
+    pass
+else:
+    print(yellow+"Current leaderboard:"+reset)
+    print(boardprinter())
+
 
 # === 2 === GAME PROPER (PER LEVEL)
 name = input(f"Enter your name: {yellow}")
@@ -54,7 +62,16 @@ def main():
             terrain = gridterrain(levels[level - 1])
 
             sub_main(levels[level - 1], level, level_num[level], terrain)
-    leaderboard(name, x)
+    if theta>y:
+        return
+    else:
+        global name
+        name = name.strip()
+        if not name:
+            name = "Anonymous" 
+        leaderboard(name, x)
+        print(yellow+"New leaderboard:"+reset)
+        print(boardprinter())
 def sub_main(game_file, level, enemy, terrain):
 
     status = "ongoing"
@@ -98,10 +115,15 @@ def sub_main(game_file, level, enemy, terrain):
             x = 0
             return sub_main(orig, level, enemy, terrain)
         else:
+            clear_screen()
+            print(green + "Level " + str(level) + " : " + enemy + reset)
+            print(f"Player: {name}   Total moves: {x}")
+            print(gridprinter(grid)) # prints grid
             print(error(move))
             input("Press ENTER to continue")
             continue
     if status == "win":
+        x +=1
         None
     elif status == "lose":
         print("\033[31mYOU LOSE!\033[0m")
