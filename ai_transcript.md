@@ -455,7 +455,87 @@ Sorry po ulit. Thank you po!
 (pasensya na po if may ibang conversation dyan na iba yung topic.)
 
 
+######################################################################################################
+Additional AI conversations (Project Encore)
+Prompt: 
+  x = max((len(k) for k in leaderboard.keys()))
+    x = max(17, x+8)
+    y = (x-17)//2
+    if y*2 != x-17:
+        second_row = " "*(1+y)+"Player"+" "*(3+y)+"Moves"+" "
+        entries = tuple(" "*(1+y-int(len(k))//2)+k+" "*(3+y-int(len(k))//2)+"  "+leaderboard[k]+"   " for k in leaderboard.keys())
+    else:
+        second_row = " "*(1+y)+"Player"+" "*(2+y)+" "+"Moves"+" "
+        entries = tuple(" "*(1+y-int(len(k))//2)+k+" "*(2+y-int(len(k))//2)+"  "+str(leaderboard[k])+"   " for k in leaderboard.keys())
+    first_row = "="*(x)
 
+    return first_row+'\n'+second_row+'\n'+first_row+'\n'+f"{''.join(entry + '\n' for entry in entries)}" + first_row
 
+I want to center-align this table I'm making, but I can't seem to figure out where I'm going wrong.
 
+Response:
+You're dividing the name's length by 2, but because of integer division, you're not accounting properly for names with odd and even lengths. More importantly, you're using the same padding formula on both sides, which doesn't always produce equal spacing.
+
+Prompt:
+but isnt it already accounted in my if else?
+
+Response:
+Yes, you're right. Your if-else already accounts for the parity issue.
+- If x - 17 is odd, you use the first arrangement.
+- If x - 17 is even, you use the second arrangement.
+So my earlier criticism about not accounting for odd and even lengths was misplaced.
+
+Can you show me an example of the output you're getting and what you expect it to look like? That will let me pinpoint the alignment issue rather than unnecessarily changing working parts of your code.
+
+Prompt:
+===========================
+      Player        Moves
+===========================
+  Anonymous     36
+  clarence     5
+    canja       4
+John Clarence Canja  100
+===========================
+
+Response:
+I see the problem! Your table width is 25 characters, but your longest name, John Clarence Canja, is 19 characters. Your current padding calculation doesn't account for the fact that you're centering names relative to a fixed column width.
+
+Your left and right padding are based on half the name length, rather than the difference between the column width and the name length.
+
+For a centered field of width \(w\), the padding should be:
+\[
+L=\left\lfloor\frac{w-|k|}{2}\right\rfloor,\qquad
+R=w-|k|-L
+\]
+
+You can use Python's built-in centering:
+f"{k:^{column_width}}"
+
+Prompt:
+so what should be the code?
+
+Response:
+x = max(17, max(len(k) for k in leaderboard) + 8)
+
+second_row = f"{'Player':^{x-8}}{'Moves':^8}"
+
+entries = tuple(
+    f"{k:^{x-8}}{str(leaderboard[k]):^8}"
+    for k in leaderboard
+)
+
+first_row = "=" * x
+
+return (
+    first_row + '\n' +
+    second_row + '\n' +
+    first_row + '\n' +
+    '\n'.join(entries) + '\n' +
+    first_row
+)
+================================================================================================================
+Note to Professor:
+
+Notice, sir, that I tried my best to center-align the leaderboard, but the method I came up with simply doesn't work. On my own, I was able to construct a table that was good enough and functional, but I couldn't make it aesthetically pleasing, at least not to my standards. With the deadline approaching, and only around eight hours left while I still had many things to code, including the uv run -m -f -o part, I decided to seek help entirely for this part since it isn't really part of the logic but is purely aesthetic.
+================================================================================================================
 ###

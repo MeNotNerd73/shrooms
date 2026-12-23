@@ -10,3 +10,4 @@ def gridmaker(map_file):
         game_data = tuple(game_data[i].split() for i in range(len(game_data)))
 
     return game_data
+
